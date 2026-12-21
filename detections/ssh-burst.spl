@@ -1,0 +1,6 @@
+index=soc_lab event_type="ssh_auth" action="failure"
+| bin _time span=10m
+| stats count as failures dc(username) as targeted_users values(username) as usernames by _time src_ip 
+asset_host
+| where failures>=15
+| sort 0 _time
